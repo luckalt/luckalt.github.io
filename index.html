@@ -1,0 +1,1538 @@
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Diana Pink Spa — Alisados, Maquillaje &amp; Uñas</title>
+    <meta
+      name="description"
+      content="Diana Pink Spa: estudio boutique de belleza especialista en alisados capilares, maquillaje profesional, manicure y pedicure."
+    />
+    <meta property="og:title" content="Diana Pink Spa — Estudio de Belleza" />
+    <meta
+      property="og:description"
+      content="Realza tu belleza natural en Diana Pink Spa con alisados de alto brillo, maquillaje profesional y uñas impecables."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Tipografía Editorial (Fraunces + Plus Jakarta Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS CDN para publicación directa en GitHub Pages -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              porcelana: '#FFF8FA',
+              'rosa-bebe': '#F4A6C1',
+              'rosa-vibrante': '#FF7AA8',
+              frambuesa: '#7A1C46',
+              'frambuesa-oscura': '#5C1233',
+              champan: '#E6C29F',
+              tinta: '#2B131F',
+            },
+            fontFamily: {
+              serif: ['"Fraunces"', 'Georgia', 'serif'],
+              sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Estilos editoriales personalizados -->
+    <style>
+      :root {
+        --base-porcelana: #fff8fa;
+        --rosa-bebe: #f4a6c1;
+        --rosa-vibrante: #ff7aa8;
+        --frambuesa: #7a1c46;
+        --champan: #e6c29f;
+        --texto-tinta: #2b131f;
+      }
+
+      body {
+        background-color: var(--base-porcelana);
+        color: var(--texto-tinta);
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      .headline-balance {
+        text-wrap: balance;
+      }
+
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Subrayado sutil en navegación */
+      .nav-link {
+        position: relative;
+        transition: color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: -4px;
+        width: 100%;
+        height: 1.5px;
+        background-color: var(--frambuesa);
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .nav-link:hover::after,
+      .nav-link:focus-visible::after {
+        transform: scaleX(1);
+        transform-origin: left;
+      }
+
+      /* Animación de entrada suave al hacer scroll */
+      .reveal {
+        opacity: 0;
+        transform: translateY(16px);
+        transition:
+          opacity 550ms cubic-bezier(0.16, 1, 0.3, 1),
+          transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Efecto hover elegante en fotografías y tarjetas */
+      .service-card {
+        transition:
+          transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+          border-color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .service-card:hover {
+        transform: translateY(-4px);
+      }
+
+      .photo-zoom img {
+        transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .photo-zoom:hover img {
+        transform: scale(1.04);
+      }
+
+      .work-photo-inner {
+        transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .work-card:hover .work-photo-inner {
+        transform: scale(1.04);
+      }
+
+      /* Estado de error accesible */
+      .input-error {
+        border-color: #b91c1c !important;
+        background-color: #fef2f2 !important;
+      }
+
+      /* Logo llamativo con brillo metálico rosa y destello animado */
+      @keyframes logoShimmer {
+        0% {
+          background-position: 200% center;
+        }
+        100% {
+          background-position: -40% center;
+        }
+      }
+
+      @keyframes starTwinkle {
+        0%,
+        100% {
+          opacity: 0.7;
+          transform: scale(0.92);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.12);
+        }
+      }
+
+      .logo-glossy-text {
+        background: linear-gradient(
+          110deg,
+          #7a1c46 0%,
+          #c92a6d 28%,
+          #ff7aa8 44%,
+          #fff5f8 50%,
+          #ff7aa8 56%,
+          #c92a6d 72%,
+          #7a1c46 100%
+        );
+        background-size: 220% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        filter: drop-shadow(0 1px 10px rgba(255, 122, 168, 0.32));
+        animation: logoShimmer 4.5s ease-in-out infinite;
+      }
+
+      .logo-glossy-text-light {
+        background: linear-gradient(
+          110deg,
+          #f4a6c1 0%,
+          #ffffff 38%,
+          #e6c29f 50%,
+          #ffffff 62%,
+          #f4a6c1 100%
+        );
+        background-size: 220% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        filter: drop-shadow(0 2px 12px rgba(255, 192, 217, 0.4));
+        animation: logoShimmer 4.5s ease-in-out infinite;
+      }
+
+      .logo-sparkle-star {
+        animation: starTwinkle 2.6s ease-in-out infinite;
+        transform-origin: center;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .reveal {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+        .service-card,
+        .photo-zoom img,
+        .work-photo-inner,
+        .nav-link::after {
+          transition: none;
+        }
+        .logo-glossy-text,
+        .logo-glossy-text-light,
+        .logo-sparkle-star {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="bg-porcelana text-tinta selection:bg-rosa-vibrante selection:text-white">
+    <!-- =================================================================== -->
+    <!-- 1. HEADER / NAVEGACIÓN (3 zonas limpias: Marca · Links · WhatsApp)  -->
+    <!-- =================================================================== -->
+    <header
+      class="sticky top-0 z-50 border-b border-champan/50 bg-porcelana/95 backdrop-blur-md"
+      aria-label="Navegación principal"
+    >
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-8 px-4 py-3.5 sm:px-6 lg:px-10">
+        <!-- Zona 1: Logo llamativo con brillo de Diana Pink Spa -->
+        <a
+          href="#inicio"
+          id="brand-name-header"
+          class="group inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-frambuesa"
+          aria-label="Diana Pink Spa - Inicio"
+        >
+          <span class="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-rosa-vibrante via-rosa-bebe to-frambuesa shadow-sm ring-1 ring-champan/70">
+            <svg class="h-5 w-5 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2L14.4 8.6L21 11L14.4 13.4L12 20L9.6 13.4L3 11L9.6 8.6L12 2Z" />
+            </svg>
+            <svg class="logo-sparkle-star absolute -right-1 -top-1 h-3.5 w-3.5 text-champan" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2L13.8 8.2L20 10L13.8 11.8L12 18L10.2 11.8L4 10L10.2 8.2L12 2Z" />
+            </svg>
+          </span>
+          <span
+            id="brand-name-header-text"
+            class="logo-glossy-text font-serif text-xl font-semibold tracking-tight italic sm:text-2xl"
+          >
+            Diana Pink Spa
+          </span>
+        </a>
+
+        <!-- Zona 2: Accesos directos -->
+        <nav class="hidden items-center gap-7 text-sm font-medium text-tinta/80 md:flex">
+          <a href="#servicios" class="nav-link whitespace-nowrap shrink-0 hover:text-frambuesa">
+            Servicios
+          </a>
+          <a href="#trabajos" class="nav-link whitespace-nowrap shrink-0 hover:text-frambuesa">
+            Trabajos
+          </a>
+          <a href="#ubicacion" class="nav-link whitespace-nowrap shrink-0 hover:text-frambuesa">
+            Ubicación
+          </a>
+          <a href="#agendar" class="nav-link whitespace-nowrap shrink-0 hover:text-frambuesa">
+            Agendar cita
+          </a>
+        </nav>
+
+        <!-- Zona 3: Botón directo a WhatsApp + menú móvil -->
+        <div class="flex items-center gap-3 shrink-0">
+          <a
+            id="header-whatsapp-btn"
+            href="https://wa.me/51999999999"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-[40px] items-center gap-2 rounded-xl bg-frambuesa px-4 py-2 text-xs font-semibold text-white whitespace-nowrap shrink-0 transition-colors duration-200 hover:bg-frambuesa-oscura focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rosa-vibrante sm:text-sm"
+          >
+            <span>WhatsApp directo</span>
+          </a>
+
+          <button
+            type="button"
+            id="mobile-menu-toggle"
+            class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-champan text-frambuesa transition-colors hover:bg-rosa-bebe/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-frambuesa md:hidden"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="Abrir menú"
+          >
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menú móvil -->
+      <div id="mobile-menu" class="hidden border-t border-champan/40 bg-porcelana px-5 py-4 md:hidden">
+        <nav class="flex flex-col gap-2 text-sm font-medium text-tinta">
+          <a href="#servicios" class="mobile-nav-link rounded-lg px-3 py-2.5 hover:bg-rosa-bebe/25">Servicios</a>
+          <a href="#trabajos" class="mobile-nav-link rounded-lg px-3 py-2.5 hover:bg-rosa-bebe/25">Trabajos</a>
+          <a href="#ubicacion" class="mobile-nav-link rounded-lg px-3 py-2.5 hover:bg-rosa-bebe/25">Ubicación</a>
+          <a href="#agendar" class="mobile-nav-link rounded-lg px-3 py-2.5 font-semibold text-frambuesa hover:bg-rosa-bebe/25">
+            Agendar cita
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- =================================================================== -->
+      <!-- 2. HERO SECTION EDITORIAL                                           -->
+      <!-- =================================================================== -->
+      <section id="inicio" class="relative overflow-hidden border-b border-champan/50">
+        <!-- Suave halo rosado bebé de fondo -->
+        <div
+          class="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-rosa-bebe/35 blur-3xl"
+          aria-hidden="true"
+        ></div>
+
+        <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-10 lg:py-20">
+          <div class="grid items-stretch gap-12 lg:grid-cols-12">
+            <!-- Columna Izquierda: Propuesta de valor + CTAs -->
+            <div class="flex flex-col justify-center lg:col-span-6">
+              <p class="text-xs font-semibold tracking-[0.18em] text-frambuesa uppercase">
+                Estudio de Autor · Alisados, Maquillaje &amp; Uñas
+              </p>
+
+              <h1
+                class="headline-balance mt-5 font-serif font-medium text-tinta"
+                style="font-size: clamp(2.5rem, 4.6vw, 4.15rem); line-height: 1.07; letter-spacing: -0.02em;"
+              >
+                Realzamos tu belleza natural con cuidado experto y
+                <span class="italic text-frambuesa">acabado impecable.</span>
+              </h1>
+
+              <p class="mt-6 max-w-xl text-base leading-relaxed text-tinta/80 sm:text-lg">
+                Un espacio femenino, luminoso y dedicado al detalle. Cada cita combina diagnóstico personalizado,
+                productos de alta gama y técnica profesional para cuidar tu cabello, tu maquillaje y tus manos sin prisa.
+              </p>
+
+              <!-- Botón principal hacia reserva + botón secundario a WhatsApp -->
+              <div class="mt-8 flex flex-wrap items-center gap-4">
+                <a
+                  href="#agendar"
+                  class="inline-flex min-h-[50px] items-center gap-2.5 rounded-xl bg-frambuesa px-7 py-3.5 text-sm font-semibold text-white whitespace-nowrap shadow-sm transition-colors duration-200 hover:bg-frambuesa-oscura focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rosa-vibrante focus-visible:ring-offset-2"
+                >
+                  <span>Agendar mi cita</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+
+                <a
+                  id="hero-whatsapp-btn"
+                  href="https://wa.me/51999999999"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex min-h-[50px] items-center gap-2 rounded-xl border border-frambuesa/30 bg-rosa-bebe/35 px-6 py-3.5 text-sm font-semibold text-frambuesa whitespace-nowrap transition-colors duration-200 hover:bg-rosa-bebe/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-frambuesa"
+                >
+                  <span>Consultar por WhatsApp</span>
+                </a>
+              </div>
+
+              <!-- Tres pilares de confianza debajo del hero -->
+              <div class="mt-12 grid grid-cols-3 gap-4 border-t border-champan/70 pt-7">
+                <div>
+                  <p class="font-serif text-2xl font-semibold text-frambuesa tabular-nums sm:text-3xl">3</p>
+                  <p class="mt-1 text-xs leading-snug text-tinta/75">Especialidades de estudio bajo un mismo techo</p>
+                </div>
+                <div class="border-l border-champan/70 pl-4">
+                  <p class="font-serif text-2xl font-semibold text-frambuesa tabular-nums sm:text-3xl">+450</p>
+                  <p class="mt-1 text-xs leading-snug text-tinta/75">Clientas atendidas con resultados reales</p>
+                </div>
+                <div class="border-l border-champan/70 pl-4">
+                  <p class="font-serif text-2xl font-semibold text-frambuesa tabular-nums sm:text-3xl">100%</p>
+                  <p class="mt-1 text-xs leading-snug text-tinta/75">Atención privada con reserva personalizada</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Columna Derecha: Composición asimétrica con fotos reales del estudio -->
+            <div class="grid grid-cols-12 items-stretch gap-4 lg:col-span-6">
+              <!-- Foto Principal Real 1 -->
+              <div class="photo-zoom relative col-span-7 overflow-hidden rounded-2xl border border-champan bg-rosa-bebe/25">
+                <img
+                  src="./assets/aistudio/image_5cbf810d.png"
+                  alt="Diseño real de uñas almendradas en tono rosado bebé con puntas glitter plateado y lazos delicados"
+                  class="h-full min-h-[320px] w-full object-cover"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-frambuesa-oscura/90 via-frambuesa-oscura/45 to-transparent p-5 text-white">
+                  <p class="text-[11px] font-medium tracking-wider text-champan uppercase">Trabajo real en estudio</p>
+                  <p class="mt-1 font-serif text-lg">Uñas Soft Pink &amp; Lazos</p>
+                </div>
+              </div>
+
+              <!-- Columna secundaria: Foto Real 2 + Tarjeta editorial de bienvenida -->
+              <div class="col-span-5 flex flex-col gap-4">
+                <div class="photo-zoom relative flex-1 overflow-hidden rounded-2xl border border-champan bg-rosa-bebe/25">
+                  <img
+                    src="./assets/aistudio/image_ac5f0aa9.png"
+                    alt="Trabajo real de manicure elegante en tono natural rosado con french glitter plateado"
+                    class="h-full min-h-[180px] w-full object-cover"
+                    referrerpolicy="no-referrer"
+                  />
+                  <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-frambuesa-oscura/85 to-transparent p-4 text-white">
+                    <p class="font-serif text-sm">French Glitter &amp; Cutícula Limpia</p>
+                  </div>
+                </div>
+
+                <div class="rounded-2xl border border-champan bg-rosa-bebe/45 p-5">
+                  <p class="text-[11px] font-semibold tracking-wider text-frambuesa uppercase">
+                    Experiencia Boutique
+                  </p>
+                  <p class="mt-2 font-serif text-lg leading-snug text-tinta">
+                    Citas sin apuros, bioseguridad certificada y materiales hipoalergénicos.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 3. SERVICIOS DE ESPECIALIDAD (Diseño editorial asimétrico)          -->
+      <!-- =================================================================== -->
+      <section id="servicios" class="px-4 py-16 sm:px-6 lg:px-10 lg:py-24">
+        <div class="mx-auto max-w-7xl">
+          <div class="reveal flex flex-col justify-between gap-6 border-b border-champan/70 pb-8 md:flex-row md:items-end">
+            <div class="max-w-2xl">
+              <p class="text-xs font-semibold tracking-[0.18em] text-frambuesa uppercase">
+                Carta de Servicios
+              </p>
+              <h2 class="headline-balance mt-3 font-serif text-3xl font-medium text-tinta sm:text-5xl">
+                Tratamientos pensados para cuidar, transformar y durar
+              </h2>
+            </div>
+            <p class="max-w-md text-sm leading-relaxed text-tinta/75 sm:text-base">
+              Elige tu tratamiento favorito y presiona reservar para preseleccionarlo directamente en tu cita por
+              WhatsApp.
+            </p>
+          </div>
+
+          <!-- Grid asimétrico de 3 categorías de servicio -->
+          <div class="mt-12 grid gap-8 lg:grid-cols-12">
+            <!-- SERVICIO 1: ALISADOS (Col-span-6) -->
+            <article class="service-card reveal flex flex-col justify-between overflow-hidden rounded-3xl border border-champan/80 bg-rosa-bebe/30 lg:col-span-6">
+              <!-- Imagen de referencia creada para Alisados -->
+              <div class="photo-zoom relative h-64 overflow-hidden bg-gradient-to-br from-rosa-vibrante/30 via-rosa-bebe/40 to-champan/45">
+                <img
+                  src="./src/assets/images/servicio_alisados_1797005171153.jpg"
+                  alt="Resultado de alisado capilar con brillo espejo y movimiento natural en Diana Pink Spa"
+                  class="h-full w-full object-cover object-top"
+                  referrerpolicy="no-referrer"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div style="display: none" class="h-full flex-col justify-between p-6 text-frambuesa">
+                  <span class="font-serif text-4xl italic opacity-45">01</span>
+                  <div>
+                    <p class="text-[11px] font-semibold tracking-wider uppercase">Foto de referencia</p>
+                    <p class="mt-1 font-serif text-lg">Alisados &amp; Nutrición Capilar</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-1 flex-col justify-between p-7">
+                <div>
+                  <div class="flex items-center justify-between gap-2 text-xs text-frambuesa">
+                    <span class="font-semibold tracking-wider uppercase">01 · Especialidad Capilar</span>
+                    <span class="font-medium text-tinta/65 tabular-nums">2.5 – 3.5 hrs</span>
+                  </div>
+                  <h3 class="mt-3 font-serif text-2xl font-semibold text-tinta">
+                    Alisados Orgánicos y Brillo Espejo
+                  </h3>
+                  <p class="mt-3 text-sm leading-relaxed text-tinta/75">
+                    Control total del frizz y disciplina de la fibra capilar con fórmulas nutritivas que dejan tu cabello
+                    suave, ligero y brillante desde la primera lavada.
+                  </p>
+                  <p class="mt-4 border-t border-champan/60 pt-3 text-xs text-tinta/80">
+                    <strong class="text-frambuesa">Incluye:</strong> Evaluación de hebra, aplicación térmica controlada, sellado de cutícula y guía de mantenimiento en casa.
+                  </p>
+                </div>
+
+                <div class="mt-6">
+                  <button
+                    type="button"
+                    data-book-service="Alisados"
+                    class="book-service-btn inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-frambuesa px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-frambuesa-oscura focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rosa-vibrante"
+                  >
+                    <span>Agendar Alisado</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- SERVICIO 2: MAQUILLAJE PROFESIONAL (Col-span-6) -->
+            <article class="service-card reveal flex flex-col justify-between overflow-hidden rounded-3xl border border-champan/80 bg-white lg:col-span-6">
+              <!-- Imagen de referencia creada para Maquillaje Profesional -->
+              <div class="photo-zoom relative h-64 overflow-hidden bg-gradient-to-br from-champan/45 via-porcelana to-rosa-bebe/50">
+                <img
+                  src="./src/assets/images/servicio_maquillaje_1797005172386.jpg"
+                  alt="Maquillaje profesional de larga duración con piel luminosa en Diana Pink Spa"
+                  class="h-full w-full object-cover object-top"
+                  referrerpolicy="no-referrer"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div style="display: none" class="h-full flex-col justify-between p-6 text-frambuesa">
+                  <span class="font-serif text-4xl italic opacity-45">02</span>
+                  <div>
+                    <p class="text-[11px] font-semibold tracking-wider uppercase">Foto de referencia</p>
+                    <p class="mt-1 font-serif text-lg">Maquillaje Social &amp; Novias</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-1 flex-col justify-between p-7">
+                <div>
+                  <div class="flex items-center justify-between gap-2 text-xs text-frambuesa">
+                    <span class="font-semibold tracking-wider uppercase">02 · Maquillaje de Autor</span>
+                    <span class="font-medium text-tinta/65 tabular-nums">60 – 90 min</span>
+                  </div>
+                  <h3 class="mt-3 font-serif text-2xl font-semibold text-tinta">
+                    Maquillaje Profesional de Larga Duración
+                  </h3>
+                  <p class="mt-3 text-sm leading-relaxed text-tinta/75">
+                    Piel satinada y resistente a la humedad, diseño de mirada acorde a tus facciones y acabado elegante
+                    para sesiones, graduaciones, eventos sociales o novias.
+                  </p>
+                  <p class="mt-4 border-t border-champan/60 pt-3 text-xs text-tinta/80">
+                    <strong class="text-frambuesa">Incluye:</strong> Preparación hidratante de piel, pestañas punto a punto o tira sutil y fijación blindada.
+                  </p>
+                </div>
+
+                <div class="mt-6">
+                  <button
+                    type="button"
+                    data-book-service="Maquillaje profesional"
+                    class="book-service-btn inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-rosa-bebe/45 px-5 py-2.5 text-xs font-semibold text-frambuesa transition-colors hover:bg-frambuesa hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-frambuesa"
+                  >
+                    <span>Agendar Maquillaje</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- SERVICIO 3: MANICURE & PEDICURE (Ancho completo horizontal Col-span-12) -->
+            <article class="service-card reveal overflow-hidden rounded-3xl border border-champan/80 bg-frambuesa text-white lg:col-span-12">
+              <div class="grid h-full sm:grid-cols-12">
+                <!-- Foto enfocada de uñas creada para el apartado de uñas -->
+                <div class="photo-zoom relative min-h-[300px] overflow-hidden bg-frambuesa-oscura sm:col-span-5">
+                  <img
+                    src="./src/assets/images/servicio_unas_enfocadas_1797005171304.jpg"
+                    alt="Primer plano enfocado de uñas almendradas rosado bebé con french glitter plateado"
+                    class="h-full w-full object-cover object-center"
+                    referrerpolicy="no-referrer"
+                  />
+                </div>
+
+                <div class="flex flex-col justify-between p-7 sm:col-span-7 sm:p-10">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 text-xs text-champan">
+                      <span class="font-semibold tracking-wider uppercase">03 · Nail Art &amp; Spa</span>
+                      <span class="font-medium text-white/80 tabular-nums">60 – 110 min</span>
+                    </div>
+                    <h3 class="mt-3 font-serif text-2xl font-semibold text-white sm:text-3xl">
+                      Manicure &amp; Pedicure Profesional
+                    </h3>
+                    <p class="mt-3 text-sm leading-relaxed text-white/85">
+                      Desde limpieza rusa impecable y nivelación en base rubber hasta estructuras almendradas, french
+                      glitter, diseños coquette y spa hidratante para pies.
+                    </p>
+
+                    <dl class="mt-5 space-y-2 border-t border-white/15 pt-4 text-xs">
+                      <div class="flex gap-2">
+                        <dt class="font-semibold text-champan shrink-0">Qué incluye:</dt>
+                        <dd class="text-white/85">Higienización, manicura/pedicura detallada, esmaltado semipermanente o sistema de extensión y aceite nutritivo.</dd>
+                      </div>
+                      <div class="flex gap-2">
+                        <dt class="font-semibold text-champan shrink-0">Ideal para:</dt>
+                        <dd class="text-white/85">Lucir manos y pies elegantes por 3+ semanas con acabado fino y cero levantamientos.</dd>
+                      </div>
+                    </dl>
+                  </div>
+
+                  <div class="mt-6 flex flex-wrap gap-3 pt-2">
+                    <button
+                      type="button"
+                      data-book-service="Manicure"
+                      class="book-service-btn inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-rosa-vibrante px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-rosa-bebe hover:text-frambuesa-oscura focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champan"
+                    >
+                      <span>Agendar Manicure</span>
+                      <span aria-hidden="true">→</span>
+                    </button>
+                    <button
+                      type="button"
+                      data-book-service="Pedicure"
+                      class="book-service-btn inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-white/30 px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champan"
+                    >
+                      <span>Agendar Pedicure</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 4. GALERÍA DISPERSA DE TRABAJOS REALES REALIZADOS EN EL ESTUDIO     -->
+      <!-- =================================================================== -->
+      <section id="trabajos" class="border-y border-champan/60 bg-rosa-bebe/25 px-4 py-16 sm:px-6 lg:px-10 lg:py-24">
+        <div class="mx-auto max-w-7xl">
+          <div class="reveal flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div class="max-w-2xl">
+              <p class="text-xs font-semibold tracking-[0.18em] text-frambuesa uppercase">
+                Portafolio Real · Trabajos Realizados
+              </p>
+              <h2 class="headline-balance mt-3 font-serif text-3xl font-medium text-tinta sm:text-5xl">
+                Trabajos que realizamos
+              </h2>
+            </div>
+            <p class="max-w-md text-sm leading-relaxed text-tinta/75">
+              Explora nuestros alisados, botox capilar, peinados y maquillajes realizados. Toca cualquier fotografía para
+              ampliarla o agendar un resultado similar.
+            </p>
+          </div>
+
+          <!-- Filtros funcionales por categoría -->
+          <div id="works-filters" class="reveal mt-9 flex flex-wrap gap-2.5" role="group" aria-label="Filtrar trabajos por especialidad">
+            <button
+              type="button"
+              data-work-filter="Todos"
+              aria-pressed="true"
+              class="work-filter-btn min-h-[40px] rounded-xl bg-frambuesa px-4 py-2 text-xs font-semibold text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-frambuesa"
+            >
+              Todos (11)
+            </button>
+            <button
+              type="button"
+              data-work-filter="Alisados & Botox"
+              aria-pressed="false"
+              class="work-filter-btn min-h-[40px] rounded-xl border border-champan bg-white px-4 py-2 text-xs font-semibold text-frambuesa transition-colors hover:bg-rosa-bebe/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-frambuesa"
+            >
+              Alisados &amp; Botox
+            </button>
+            <button
+              type="button"
+              data-work-filter="Peinados"
+              aria-pressed="false"
+              class="work-filter-btn min-h-[40px] rounded-xl border border-champan bg-white px-4 py-2 text-xs font-semibold text-frambuesa transition-colors hover:bg-rosa-bebe/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-frambuesa"
+            >
+              Peinados
+            </button>
+            <button
+              type="button"
+              data-work-filter="Maquillaje"
+              aria-pressed="false"
+              class="work-filter-btn min-h-[40px] rounded-xl border border-champan bg-white px-4 py-2 text-xs font-semibold text-frambuesa transition-colors hover:bg-rosa-bebe/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-frambuesa"
+            >
+              Maquillaje
+            </button>
+          </div>
+
+          <!-- Collage tipo masonry disperso (renderizado desde TRABAJOS_REALIZADOS) -->
+          <div id="works-gallery" class="mt-10 columns-1 gap-6 sm:columns-2 lg:columns-3"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 5. UBICACIÓN DEL ESTUDIO                                            -->
+      <!-- =================================================================== -->
+      <section id="ubicacion" class="px-4 py-16 sm:px-6 lg:px-10 lg:py-24">
+        <div class="mx-auto max-w-7xl">
+          <div class="reveal grid items-stretch gap-8 overflow-hidden rounded-3xl border border-champan bg-white lg:grid-cols-12">
+            <!-- Columna de dirección y horarios -->
+            <div class="flex flex-col justify-between p-8 sm:p-10 lg:col-span-7 lg:p-12">
+              <div>
+                <p class="text-xs font-semibold tracking-[0.18em] text-frambuesa uppercase">
+                  Visita Nuestro Estudio
+                </p>
+                <h2 class="headline-balance mt-3 font-serif text-3xl font-medium text-tinta sm:text-4xl">
+                  Un rincón pensado para consentirte con total comodidad
+                </h2>
+
+                <!-- Bloque editable de dirección exacta -->
+                <div class="mt-7 rounded-2xl border border-champan bg-porcelana p-6">
+                  <p class="text-xs font-semibold tracking-wider text-frambuesa uppercase">Ubicación del estudio</p>
+                  <p id="studio-address-text" class="mt-2 font-serif text-xl font-medium text-tinta">
+                    Los Olivos, Lima — Cerca al Mercado Covida
+                  </p>
+                  <p id="studio-reference-text" class="mt-2 text-sm text-tinta/75">
+                    Referencia de llegada: En Los Olivos, a pocos pasos del Mercado Covida, zona segura y de fácil
+                    acceso. La dirección exacta y el punto GPS se envían al confirmar tu cita.
+                  </p>
+                </div>
+
+                <div class="mt-6 grid gap-6 sm:grid-cols-2">
+                  <div>
+                    <p class="text-xs font-semibold tracking-wider text-frambuesa uppercase">Horarios de atención</p>
+                    <p class="mt-2 text-sm leading-relaxed text-tinta/80">
+                      Lunes a Sábado: 9:30 a.m. – 7:30 p.m.<br />
+                      Domingos: Solo eventos y novias previa coordinación.
+                    </p>
+                  </div>
+                  <div>
+                    <p class="text-xs font-semibold tracking-wider text-frambuesa uppercase">Cómo llegar</p>
+                    <p class="mt-2 text-sm leading-relaxed text-tinta/80">
+                      Atención exclusiva con cita confirmada para garantizarte puntualidad, privacidad y cero esperas.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-8 flex flex-wrap gap-4 border-t border-champan/50 pt-6">
+                <a
+                  id="google-maps-btn"
+                  href="https://maps.google.com/?q=Mercado+Covida,+Los+Olivos,+Lima,+Peru"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex min-h-[46px] items-center gap-2.5 rounded-xl bg-frambuesa px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-frambuesa-oscura focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rosa-vibrante"
+                >
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z" />
+                    <circle cx="12" cy="11" r="2.2" />
+                  </svg>
+                  <span>Abrir ubicación en Google Maps</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Columna visual de mapa estilizado / ambientación -->
+            <div class="relative flex flex-col justify-between bg-rosa-bebe/35 p-8 sm:p-10 lg:col-span-5">
+              <div class="rounded-2xl border border-champan bg-white/90 p-6">
+                <p class="text-xs font-semibold tracking-wider text-frambuesa uppercase">Antes de tu cita</p>
+                <ul class="mt-4 space-y-3 text-sm text-tinta/80">
+                  <li class="flex items-start gap-2.5">
+                    <span class="font-serif font-semibold text-frambuesa">01.</span>
+                    <span>Reserva tu horario por WhatsApp con anticipación.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="font-serif font-semibold text-frambuesa">02.</span>
+                    <span>Si vienes por diseño de uñas, envíanos tu foto de inspiración.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="font-serif font-semibold text-frambuesa">03.</span>
+                    <span>Para alisados realizamos evaluación previa del largo y hebra sin costo.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="mt-6 rounded-2xl border border-frambuesa/20 bg-frambuesa p-6 text-white">
+                <p class="font-serif text-xl italic">“Cada cita es un momento solo para ti.”</p>
+                <p class="mt-2 text-xs text-white/80">Ambiente privado · Higiene esterilizada</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 6. FORMULARIO PARA AGENDAR CITA -> WHATSAPP DIRECTO                 -->
+      <!-- =================================================================== -->
+      <section id="agendar" class="border-t border-champan/60 bg-rosa-bebe/20 px-4 py-16 sm:px-6 lg:px-10 lg:py-24">
+        <div class="mx-auto max-w-7xl">
+          <div class="grid items-start gap-12 lg:grid-cols-12">
+            <!-- Columna Izquierda: Guía rápida + vista previa en vivo -->
+            <div class="reveal lg:col-span-5">
+              <p class="text-xs font-semibold tracking-[0.18em] text-frambuesa uppercase">
+                Reserva tu Cita
+              </p>
+              <h2 class="headline-balance mt-3 font-serif text-3xl font-medium text-tinta sm:text-5xl">
+                Agenda tu espacio en segundos
+              </h2>
+              <p class="mt-4 text-base leading-relaxed text-tinta/75">
+                Completa tus datos y selecciona el servicio que deseas. Al enviar, generaremos tu solicitud ordenada y
+                abriremos tu chat directo en WhatsApp para confirmar día y hora.
+              </p>
+
+              <div class="mt-8 rounded-2xl border border-champan bg-white p-6">
+                <p class="text-xs font-semibold tracking-wider text-frambuesa uppercase">
+                  Vista previa de tu mensaje
+                </p>
+                <p id="whatsapp-preview" class="mt-3 font-serif text-base leading-relaxed italic text-tinta/90">
+                  “Hola Diana Pink Spa, soy [Nombre] [Apellidos]. Mi celular es [Celular] y mi correo [Correo]. Quiero
+                  agendar una cita para el [Fecha] a las [Hora] y saber si está disponible.”
+                </p>
+              </div>
+            </div>
+
+            <!-- Columna Derecha: Formulario con validación -->
+            <div class="reveal lg:col-span-7">
+              <div class="rounded-3xl border border-champan bg-white p-6 shadow-sm sm:p-10">
+                <form id="appointment-form" novalidate class="space-y-5">
+                  <!-- Nombre y Apellidos -->
+                  <div class="grid gap-5 sm:grid-cols-2">
+                    <div>
+                      <label for="nombre" class="block text-sm font-semibold text-tinta">
+                        Nombre <span class="text-frambuesa">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        id="nombre"
+                        name="nombre"
+                        autocomplete="given-name"
+                        placeholder="Ej. Lucía"
+                        required
+                        class="mt-2 block min-h-[46px] w-full rounded-xl border border-champan bg-porcelana px-4 py-3 text-sm text-tinta placeholder:text-tinta/40 transition-colors focus:border-frambuesa focus:bg-white focus:outline-none"
+                      />
+                      <p id="error-nombre" class="mt-1.5 hidden text-xs font-medium text-red-700" role="alert"></p>
+                    </div>
+
+                    <div>
+                      <label for="apellidos" class="block text-sm font-semibold text-tinta">
+                        Apellidos <span class="text-frambuesa">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        id="apellidos"
+                        name="apellidos"
+                        autocomplete="family-name"
+                        placeholder="Ej. Quispe Torres"
+                        required
+                        class="mt-2 block min-h-[46px] w-full rounded-xl border border-champan bg-porcelana px-4 py-3 text-sm text-tinta placeholder:text-tinta/40 transition-colors focus:border-frambuesa focus:bg-white focus:outline-none"
+                      />
+                      <p id="error-apellidos" class="mt-1.5 hidden text-xs font-medium text-red-700" role="alert"></p>
+                    </div>
+                  </div>
+
+                  <!-- Celular y Correo -->
+                  <div class="grid gap-5 sm:grid-cols-2">
+                    <div>
+                      <label for="celular" class="block text-sm font-semibold text-tinta">
+                        Número de celular <span class="text-frambuesa">*</span>
+                      </label>
+                      <input
+                        type="tel"
+                        id="celular"
+                        name="celular"
+                        autocomplete="tel"
+                        placeholder="Ej. 987 654 321"
+                        required
+                        class="mt-2 block min-h-[46px] w-full rounded-xl border border-champan bg-porcelana px-4 py-3 text-sm text-tinta placeholder:text-tinta/40 transition-colors focus:border-frambuesa focus:bg-white focus:outline-none"
+                      />
+                      <p id="error-celular" class="mt-1.5 hidden text-xs font-medium text-red-700" role="alert"></p>
+                    </div>
+
+                    <div>
+                      <label for="correo" class="block text-sm font-semibold text-tinta">
+                        Correo electrónico <span class="text-frambuesa">*</span>
+                      </label>
+                      <input
+                        type="email"
+                        id="correo"
+                        name="correo"
+                        autocomplete="email"
+                        placeholder="Ej. lucia@correo.com"
+                        required
+                        class="mt-2 block min-h-[46px] w-full rounded-xl border border-champan bg-porcelana px-4 py-3 text-sm text-tinta placeholder:text-tinta/40 transition-colors focus:border-frambuesa focus:bg-white focus:outline-none"
+                      />
+                      <p id="error-correo" class="mt-1.5 hidden text-xs font-medium text-red-700" role="alert"></p>
+                    </div>
+                  </div>
+
+                  <!-- Fecha y Hora de la cita -->
+                  <div class="grid gap-5 sm:grid-cols-2">
+                    <div>
+                      <label for="fecha" class="block text-sm font-semibold text-tinta">
+                        Fecha deseada <span class="text-frambuesa">*</span>
+                      </label>
+                      <input
+                        type="date"
+                        id="fecha"
+                        name="fecha"
+                        required
+                        class="mt-2 block min-h-[46px] w-full rounded-xl border border-champan bg-porcelana px-4 py-3 text-sm text-tinta transition-colors focus:border-frambuesa focus:bg-white focus:outline-none"
+                      />
+                      <p id="error-fecha" class="mt-1.5 hidden text-xs font-medium text-red-700" role="alert"></p>
+                    </div>
+
+                    <div>
+                      <label for="hora" class="block text-sm font-semibold text-tinta">
+                        Hora preferida <span class="text-frambuesa">*</span>
+                      </label>
+                      <input
+                        type="time"
+                        id="hora"
+                        name="hora"
+                        required
+                        class="mt-2 block min-h-[46px] w-full rounded-xl border border-champan bg-porcelana px-4 py-3 text-sm text-tinta transition-colors focus:border-frambuesa focus:bg-white focus:outline-none"
+                      />
+                      <p id="error-hora" class="mt-1.5 hidden text-xs font-medium text-red-700" role="alert"></p>
+                    </div>
+                  </div>
+
+                  <!-- Mensaje adicional (Opcional) -->
+                  <div>
+                    <label for="mensaje-fecha" class="block text-sm font-semibold text-tinta">
+                      Comentario adicional <span class="font-normal text-tinta/55">(Opcional)</span>
+                    </label>
+                    <textarea
+                      id="mensaje-fecha"
+                      name="mensaje-fecha"
+                      rows="2"
+                      placeholder="Ej. Quisiera consultar también por diseño de uñas o evaluación capilar."
+                      class="mt-2 block w-full rounded-xl border border-champan bg-porcelana px-4 py-3 text-sm text-tinta placeholder:text-tinta/40 transition-colors focus:border-frambuesa focus:bg-white focus:outline-none"
+                    ></textarea>
+                  </div>
+
+                  <!-- Botón de envío -->
+                  <div class="pt-2">
+                    <button
+                      type="submit"
+                      class="flex min-h-[54px] w-full items-center justify-center gap-3 rounded-xl bg-frambuesa px-6 py-4 text-sm font-semibold text-white shadow-sm transition-colors duration-200 hover:bg-frambuesa-oscura focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rosa-vibrante focus-visible:ring-offset-2 sm:text-base"
+                    >
+                      <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path
+                          d="M12.03 2a9.95 9.95 0 0 0-8.48 15.17L2 22l4.98-1.5A9.95 9.95 0 1 0 12.03 2Zm5.8 14.08c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.66-.61-2.92-1.26-4.82-4.21-4.96-4.4-.15-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.26-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.18.3.78 1.29 1.68 2.09 1.15 1.03 2.13 1.35 2.43 1.5.3.15.48.12.66-.07.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.28.1 1.74.82 2.04.97.3.15.5.22.57.34.07.12.07.7-.17 1.38Z"
+                        />
+                      </svg>
+                      <span>Agendar cita por WhatsApp</span>
+                    </button>
+                  </div>
+
+                  <!-- Confirmación con enlace de respaldo -->
+                  <div
+                    id="form-success-banner"
+                    class="hidden rounded-2xl border border-emerald-700/25 bg-emerald-50 p-4 text-sm text-emerald-950"
+                    role="status"
+                  >
+                    <p class="font-semibold">¡Solicitud lista! Abriendo WhatsApp para confirmar tu cita…</p>
+                    <p class="mt-1 text-xs text-emerald-900/80">
+                      Si no se abrió automáticamente,
+                      <a
+                        id="whatsapp-fallback-link"
+                        href="#"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="font-semibold underline hover:text-frambuesa"
+                      >
+                        haz clic aquí para abrir tu conversación ahora
+                      </a>.
+                    </p>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- FOOTER ELEGANTE                                                     -->
+    <!-- =================================================================== -->
+    <footer class="bg-frambuesa px-4 py-12 text-white sm:px-6 lg:px-10">
+      <div class="mx-auto flex max-w-7xl flex-col justify-between gap-8 md:flex-row md:items-center">
+        <div>
+          <div class="inline-flex items-center gap-2.5">
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white/15 ring-1 ring-champan/60">
+              <svg class="h-5 w-5 text-champan" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2L14.4 8.6L21 11L14.4 13.4L12 20L9.6 13.4L3 11L9.6 8.6L12 2Z" />
+              </svg>
+            </span>
+            <p id="brand-name-footer" class="logo-glossy-text-light font-serif text-2xl font-semibold italic">
+              Diana Pink Spa
+            </p>
+          </div>
+          <p class="mt-3 max-w-sm text-sm text-white/80">
+            Alisados capilares, maquillaje profesional, manicure y pedicure con atención personalizada.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-6 text-sm text-white/85">
+          <a href="#servicios" class="hover:text-champan transition-colors">Servicios</a>
+          <a href="#trabajos" class="hover:text-champan transition-colors">Trabajos</a>
+          <a href="#ubicacion" class="hover:text-champan transition-colors">Ubicación</a>
+          <a href="#agendar" class="hover:text-champan transition-colors">Agendar cita</a>
+        </div>
+      </div>
+
+      <div class="mx-auto mt-8 max-w-7xl border-t border-white/15 pt-6 text-xs text-white/70">
+        © <span id="current-year">2026</span> <span id="brand-name-copy">Diana Pink Spa</span>. Todos los derechos
+        reservados.
+      </div>
+    </footer>
+
+    <!-- Modal Lightbox para ampliar fotos reales de trabajos -->
+    <div
+      id="photo-modal"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-caption"
+    >
+      <div class="relative w-full max-w-xl overflow-hidden rounded-2xl bg-white shadow-2xl">
+        <button
+          type="button"
+          id="close-modal-btn"
+          class="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-frambuesa shadow hover:bg-rosa-bebe"
+          aria-label="Cerrar imagen"
+        >
+          ✕
+        </button>
+        <img
+          id="modal-image"
+          src=""
+          alt=""
+          class="max-h-[72vh] w-full bg-porcelana object-contain"
+          referrerpolicy="no-referrer"
+        />
+        <div class="border-t border-champan/40 p-5">
+          <p id="modal-caption" class="font-serif text-xl font-medium text-tinta"></p>
+          <p id="modal-subcaption" class="mt-1 text-xs font-medium tracking-wider text-frambuesa uppercase"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- JAVASCRIPT PURO (FÁCIL DE EDITAR PARA GITHUB PAGES)                 -->
+    <!-- =================================================================== -->
+    <script>
+      // =====================================================================
+      // CONFIGURACIÓN PRINCIPAL DEL ESTUDIO (EDITA SOLO ESTAS VARIABLES)
+      // =====================================================================
+      const NOMBRE_ESTUDIO = "Diana Pink Spa"; // Nombre de tu marca o estudio
+      const WHATSAPP_NUMERO = "51999999999"; // Número con código de país sin "+" (ej. 51999999999)
+      const UBICACION_EXACTA = "Los Olivos, Lima — Cerca al Mercado Covida";
+      const GOOGLE_MAPS_URL = "https://maps.google.com/?q=Mercado+Covida,+Los+Olivos,+Lima,+Peru"; // Enlace de Google Maps
+
+      // =====================================================================
+      // PORTAFOLIO DE TRABAJOS REALES (AGREGA O EDITA FOTOS Y NOMBRES AQUÍ)
+      // =====================================================================
+      const TRABAJOS_REALIZADOS = [
+        {
+          nombre: "Alisado Brasileño",
+          categoria: "Alisados & Botox",
+          foto: "./assets/aistudio/alisado_brasile_o__0448234b.jpeg",
+          alt: "Resultado real de Alisado Brasileño con brillo espejo y caída lacia natural",
+          aspect: "aspect-[3/4]",
+          imgClass: "object-cover object-top scale-[1.14]",
+          offsetClass: "",
+        },
+        {
+          nombre: "Maquillaje de Boda",
+          categoria: "Maquillaje",
+          foto: "./assets/aistudio/maquillaje_de_boda_1794fb15.jpeg",
+          alt: "Maquillaje de Boda luminoso y elegante con tiara en Diana Pink Spa",
+          aspect: "aspect-[4/5]",
+          imgClass: "object-cover object-top",
+          offsetClass: "sm:mt-6",
+        },
+        {
+          nombre: "Peinado con Ondas Sirena",
+          categoria: "Peinados",
+          foto: "./assets/aistudio/peinado_con_ondas_sirena_2a2f6c3f.jpeg",
+          alt: "Peinado con Ondas Sirena pulidas y brillantes",
+          aspect: "aspect-[5/6]",
+          imgClass: "object-cover object-top scale-[1.10]",
+          offsetClass: "",
+        },
+        {
+          nombre: "Botox de Alisado",
+          categoria: "Alisados & Botox",
+          foto: "./assets/aistudio/botox_de_alisado_dc4fa91c.jpeg",
+          alt: "Cabello sedoso y alineado tras Botox de Alisado",
+          aspect: "aspect-square",
+          imgClass: "object-cover object-top scale-[1.22]",
+          offsetClass: "",
+        },
+        {
+          nombre: "Coleta Alta con Ondas",
+          categoria: "Peinados",
+          foto: "./assets/aistudio/coleta_alta_con_ondas_8899fb2c.jpeg",
+          alt: "Peinado de Coleta Alta con Ondas definidas y volumen",
+          aspect: "aspect-[2/3]",
+          imgClass: "object-cover object-top scale-[1.12]",
+          offsetClass: "",
+        },
+        {
+          nombre: "Maquillaje de Quinceañera",
+          categoria: "Maquillaje",
+          foto: "./assets/aistudio/maquillaje_de_quincea_era__c6c784d1.jpeg",
+          alt: "Maquillaje de Quinceañera con destellos dorados y rubor rosado",
+          aspect: "aspect-[3/4]",
+          imgClass: "object-cover object-top",
+          offsetClass: "",
+        },
+        {
+          nombre: "Alisado Japonés",
+          categoria: "Alisados & Botox",
+          foto: "./assets/aistudio/alisado_japones_e33c320e.jpeg",
+          alt: "Resultado lacio extremo y sedoso de Alisado Japonés",
+          aspect: "aspect-[4/5]",
+          imgClass: "object-cover object-top scale-[1.22]",
+          offsetClass: "lg:mt-8",
+        },
+        {
+          nombre: "Planchado de Rulos",
+          categoria: "Peinados",
+          foto: "./assets/aistudio/planchado_de_rulos__fb6f4b16.jpeg",
+          alt: "Comparativa real de Planchado de Rulos y ondas suaves",
+          aspect: "aspect-[11/10]",
+          imgClass: "object-cover object-center scale-[1.10]",
+          offsetClass: "",
+        },
+        {
+          nombre: "Botox de Tratamiento",
+          categoria: "Alisados & Botox",
+          foto: "./assets/aistudio/botox_de_tratamiento__af447a3d.jpeg",
+          alt: "Cabello hidratado y brillante con Botox de Tratamiento",
+          aspect: "aspect-[3/4]",
+          imgClass: "object-cover object-top scale-[1.22]",
+          offsetClass: "",
+        },
+        {
+          nombre: "Peinado con Planchado",
+          categoria: "Peinados",
+          foto: "./assets/aistudio/peinado_con_planchado__4b51c776.jpeg",
+          alt: "Peinado con Planchado lacio y detalle de trenza frontal",
+          aspect: "aspect-[3/4]",
+          imgClass: "object-cover object-top scale-[1.15]",
+          offsetClass: "",
+        },
+        {
+          nombre: "Maquillaje Social Glam",
+          categoria: "Maquillaje",
+          foto: "./assets/aistudio/image_bb1eef5b.png",
+          alt: "Maquillaje Social Glam en tonos rosados con destellos dorados y piel luminosa",
+          aspect: "aspect-square",
+          imgClass: "object-cover object-top",
+          offsetClass: "",
+        },
+      ];
+
+      document.addEventListener("DOMContentLoaded", () => {
+        // 1. Aplicar nombre del estudio, ubicación y enlaces de WhatsApp/Maps
+        const brandHeader = document.getElementById("brand-name-header-text");
+        const brandFooter = document.getElementById("brand-name-footer");
+        const brandCopy = document.getElementById("brand-name-copy");
+        if (brandHeader) brandHeader.textContent = NOMBRE_ESTUDIO;
+        if (brandFooter) brandFooter.textContent = NOMBRE_ESTUDIO;
+        if (brandCopy) brandCopy.textContent = NOMBRE_ESTUDIO;
+
+        const addressEl = document.getElementById("studio-address-text");
+        if (addressEl) addressEl.textContent = UBICACION_EXACTA;
+
+        const mapsBtn = document.getElementById("google-maps-btn");
+        if (mapsBtn) mapsBtn.setAttribute("href", GOOGLE_MAPS_URL);
+
+        const yearEl = document.getElementById("current-year");
+        if (yearEl) yearEl.textContent = new Date().getFullYear().toString();
+
+        const mensajeDirecto = `Hola ${NOMBRE_ESTUDIO}, quisiera consultar por disponibilidad para agendar una cita.`;
+        const whatsappDirectUrl = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensajeDirecto)}`;
+
+        const headerWaBtn = document.getElementById("header-whatsapp-btn");
+        const heroWaBtn = document.getElementById("hero-whatsapp-btn");
+        if (headerWaBtn) headerWaBtn.setAttribute("href", whatsappDirectUrl);
+        if (heroWaBtn) heroWaBtn.setAttribute("href", whatsappDirectUrl);
+
+        // 2. Menú móvil responsive
+        const mobileToggle = document.getElementById("mobile-menu-toggle");
+        const mobileMenu = document.getElementById("mobile-menu");
+        const mobileLinks = document.querySelectorAll(".mobile-nav-link");
+
+        if (mobileToggle && mobileMenu) {
+          mobileToggle.addEventListener("click", () => {
+            const isHidden = mobileMenu.classList.contains("hidden");
+            mobileMenu.classList.toggle("hidden", !isHidden);
+            mobileToggle.setAttribute("aria-expanded", String(isHidden));
+          });
+
+          mobileLinks.forEach((link) => {
+            link.addEventListener("click", () => {
+              mobileMenu.classList.add("hidden");
+              mobileToggle.setAttribute("aria-expanded", "false");
+            });
+          });
+        }
+
+        // 3. Renderizar galería dispersa de trabajos realizados + filtros + modal
+        const worksGallery = document.getElementById("works-gallery");
+        const filterButtons = document.querySelectorAll(".work-filter-btn");
+        const photoModal = document.getElementById("photo-modal");
+        const modalImg = document.getElementById("modal-image");
+        const modalCaption = document.getElementById("modal-caption");
+        const modalSubcaption = document.getElementById("modal-subcaption");
+        const closeModalBtn = document.getElementById("close-modal-btn");
+
+        function renderWorksGallery(activeFilter = "Todos", immediateVisible = false) {
+          if (!worksGallery) return;
+          worksGallery.innerHTML = "";
+
+          const filteredWorks =
+            activeFilter === "Todos"
+              ? TRABAJOS_REALIZADOS
+              : TRABAJOS_REALIZADOS.filter((item) => item.categoria === activeFilter);
+
+          filteredWorks.forEach((trabajo, index) => {
+            const card = document.createElement("article");
+            const cornerClass = index % 2 === 0 ? "rounded-3xl" : "rounded-2xl";
+            const staggerClass = activeFilter === "Todos" ? trabajo.offsetClass : "";
+
+            card.className = `work-card service-card reveal ${immediateVisible ? "is-visible " : ""}mb-6 inline-block w-full break-inside-avoid overflow-hidden ${cornerClass} border border-champan bg-white shadow-sm ${staggerClass}`;
+
+            card.innerHTML = `
+              <div class="relative ${trabajo.aspect} overflow-hidden bg-rosa-bebe/20">
+                <button
+                  type="button"
+                  class="open-photo-btn block h-full w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-frambuesa"
+                  aria-label="Ampliar fotografía de ${trabajo.nombre}"
+                >
+                  <div class="work-photo-inner h-full w-full">
+                    <img
+                      src="${trabajo.foto}"
+                      alt="${trabajo.alt}"
+                      loading="lazy"
+                      class="h-full w-full ${trabajo.imgClass}"
+                      referrerpolicy="no-referrer"
+                    />
+                  </div>
+                </button>
+              </div>
+              <div class="flex items-center justify-between gap-3 border-t border-champan/45 bg-white px-5 py-4">
+                <div class="min-w-0">
+                  <p class="text-[11px] font-semibold tracking-[0.14em] text-frambuesa/80 uppercase">
+                    ${trabajo.categoria}
+                  </p>
+                  <h3 class="mt-0.5 font-serif text-lg font-semibold leading-snug text-tinta sm:text-xl">
+                    ${trabajo.nombre}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  data-book-service="${trabajo.nombre}"
+                  class="book-service-btn shrink-0 rounded-xl bg-rosa-bebe/45 px-3.5 py-2 text-xs font-semibold text-frambuesa transition-colors hover:bg-frambuesa hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-frambuesa"
+                  aria-label="Agendar ${trabajo.nombre}"
+                >
+                  Agendar →
+                </button>
+              </div>
+            `;
+
+            const openBtn = card.querySelector(".open-photo-btn");
+            if (openBtn && photoModal && modalImg) {
+              openBtn.addEventListener("click", () => {
+                modalImg.src = trabajo.foto;
+                modalImg.alt = trabajo.alt;
+                if (modalCaption) modalCaption.textContent = trabajo.nombre;
+                if (modalSubcaption) modalSubcaption.textContent = `${trabajo.categoria} · Diana Pink Spa`;
+                photoModal.classList.remove("hidden");
+                photoModal.classList.add("flex");
+              });
+            }
+
+            worksGallery.appendChild(card);
+          });
+        }
+
+        renderWorksGallery("Todos", false);
+
+        filterButtons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const selectedFilter = btn.getAttribute("data-work-filter") || "Todos";
+
+            filterButtons.forEach((otherBtn) => {
+              const isSelected = otherBtn === btn;
+              otherBtn.setAttribute("aria-pressed", String(isSelected));
+              if (isSelected) {
+                otherBtn.className =
+                  "work-filter-btn min-h-[40px] rounded-xl bg-frambuesa px-4 py-2 text-xs font-semibold text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-frambuesa";
+              } else {
+                otherBtn.className =
+                  "work-filter-btn min-h-[40px] rounded-xl border border-champan bg-white px-4 py-2 text-xs font-semibold text-frambuesa transition-colors hover:bg-rosa-bebe/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-frambuesa";
+              }
+            });
+
+            renderWorksGallery(selectedFilter, true);
+          });
+        });
+
+        function closePhotoModal() {
+          if (!photoModal) return;
+          photoModal.classList.add("hidden");
+          photoModal.classList.remove("flex");
+        }
+
+        if (closeModalBtn) closeModalBtn.addEventListener("click", closePhotoModal);
+        if (photoModal) {
+          photoModal.addEventListener("click", (e) => {
+            if (e.target === photoModal) closePhotoModal();
+          });
+        }
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") closePhotoModal();
+        });
+
+        // 4. Animaciones suaves al hacer scroll (IntersectionObserver)
+        const revealElements = document.querySelectorAll(".reveal");
+        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+          revealElements.forEach((el) => el.classList.add("is-visible"));
+        } else {
+          const observer = new IntersectionObserver(
+            (entries, obs) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("is-visible");
+                  obs.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.1, rootMargin: "0px 0px -24px 0px" }
+          );
+          revealElements.forEach((el) => observer.observe(el));
+        }
+
+        // 5. Formulario de Agendar Cita + Redirección Directa a WhatsApp
+        const form = document.getElementById("appointment-form");
+        const inputNombre = document.getElementById("nombre");
+        const inputApellidos = document.getElementById("apellidos");
+        const inputCelular = document.getElementById("celular");
+        const inputCorreo = document.getElementById("correo");
+        const inputFecha = document.getElementById("fecha");
+        const inputHora = document.getElementById("hora");
+        const inputMensaje = document.getElementById("mensaje-fecha");
+
+        const previewEl = document.getElementById("whatsapp-preview");
+        const successBanner = document.getElementById("form-success-banner");
+        const fallbackLink = document.getElementById("whatsapp-fallback-link");
+
+        function formatFechaLegible(isoDate) {
+          if (!isoDate) return "[Fecha]";
+          const parts = isoDate.split("-");
+          if (parts.length !== 3) return isoDate;
+          return `${parts[2]}/${parts[1]}/${parts[0]}`;
+        }
+
+        function formatHoraLegible(timeStr) {
+          if (!timeStr) return "[Hora]";
+          const parts = timeStr.split(":");
+          if (parts.length !== 2) return timeStr;
+          const hourNum = parseInt(parts[0], 10);
+          const minutes = parts[1];
+          const suffix = hourNum >= 12 ? "p. m." : "a. m.";
+          const hour12 = hourNum % 12 === 0 ? 12 : hourNum % 12;
+          return `${hour12}:${minutes} ${suffix}`;
+        }
+
+        function buildAppointmentMessage(nombre, apellidos, celular, correo, fecha, hora, detalle) {
+          let texto = `Hola ${NOMBRE_ESTUDIO}, soy ${nombre} ${apellidos}. Mi celular es ${celular} y mi correo ${correo}. Quiero agendar una cita para el ${fecha} a las ${hora} y saber si está disponible.`;
+          if (detalle) {
+            texto += ` ${detalle}`;
+          }
+          return texto;
+        }
+
+        function updatePreview() {
+          if (!previewEl) return;
+          const n = inputNombre.value.trim() || "[Nombre]";
+          const a = inputApellidos.value.trim() || "[Apellidos]";
+          const c = inputCelular.value.trim() || "[Celular]";
+          const m = inputCorreo.value.trim() || "[Correo]";
+          const f = formatFechaLegible(inputFecha.value);
+          const h = formatHoraLegible(inputHora.value);
+          const d = inputMensaje.value.trim();
+          previewEl.textContent = `“${buildAppointmentMessage(n, a, c, m, f, h, d)}”`;
+        }
+
+        // Delegación para botones rápidos en tarjetas de servicios y trabajos realizados
+        document.addEventListener("click", (event) => {
+          const target = event.target;
+          if (!(target instanceof Element)) return;
+          const btn = target.closest(".book-service-btn");
+          if (!btn) return;
+
+          const service = btn.getAttribute("data-book-service");
+          if (
+            service &&
+            inputMensaje &&
+            (!inputMensaje.value.trim() || inputMensaje.value.trim().startsWith("Interés en "))
+          ) {
+            inputMensaje.value = `Interés en ${service}.`;
+            updatePreview();
+          }
+          const agendarSection = document.getElementById("agendar");
+          if (agendarSection) {
+            agendarSection.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+            setTimeout(() => {
+              if (inputNombre) inputNombre.focus({ preventScroll: true });
+            }, 450);
+          }
+        });
+
+        [inputNombre, inputApellidos, inputCelular, inputCorreo, inputFecha, inputHora, inputMensaje].forEach((el) => {
+          if (!el) return;
+          el.addEventListener("input", () => {
+            if (el.id !== "mensaje-fecha") {
+              clearFieldError(el);
+            }
+            updatePreview();
+          });
+          el.addEventListener("change", () => {
+            if (el.id !== "mensaje-fecha") {
+              clearFieldError(el);
+            }
+            updatePreview();
+          });
+        });
+
+        function showFieldError(inputEl, message) {
+          const errorEl = document.getElementById(`error-${inputEl.id}`);
+          inputEl.classList.add("input-error");
+          inputEl.setAttribute("aria-invalid", "true");
+          if (errorEl) {
+            errorEl.textContent = message;
+            errorEl.classList.remove("hidden");
+          }
+        }
+
+        function clearFieldError(inputEl) {
+          const errorEl = document.getElementById(`error-${inputEl.id}`);
+          inputEl.classList.remove("input-error");
+          inputEl.removeAttribute("aria-invalid");
+          if (errorEl) {
+            errorEl.textContent = "";
+            errorEl.classList.add("hidden");
+          }
+        }
+
+        if (form) {
+          form.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            const nombre = inputNombre.value.trim();
+            const apellidos = inputApellidos.value.trim();
+            const celular = inputCelular.value.trim();
+            const correo = inputCorreo.value.trim();
+            const fechaRaw = inputFecha.value;
+            const horaRaw = inputHora.value;
+            const detalle = inputMensaje.value.trim();
+
+            let firstInvalidField = null;
+
+            if (!nombre || nombre.length < 2) {
+              showFieldError(inputNombre, "Por favor escribe tu nombre.");
+              firstInvalidField = firstInvalidField || inputNombre;
+            } else {
+              clearFieldError(inputNombre);
+            }
+
+            if (!apellidos || apellidos.length < 2) {
+              showFieldError(inputApellidos, "Por favor escribe tus apellidos.");
+              firstInvalidField = firstInvalidField || inputApellidos;
+            } else {
+              clearFieldError(inputApellidos);
+            }
+
+            const digitsOnly = celular.replace(/\D/g, "");
+            if (!celular || digitsOnly.length < 7) {
+              showFieldError(inputCelular, "Ingresa un número de celular válido (mínimo 7 dígitos).");
+              firstInvalidField = firstInvalidField || inputCelular;
+            } else {
+              clearFieldError(inputCelular);
+            }
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!correo || !emailRegex.test(correo)) {
+              showFieldError(inputCorreo, "Ingresa un correo electrónico válido.");
+              firstInvalidField = firstInvalidField || inputCorreo;
+            } else {
+              clearFieldError(inputCorreo);
+            }
+
+            if (!fechaRaw) {
+              showFieldError(inputFecha, "Selecciona la fecha en la que deseas tu cita.");
+              firstInvalidField = firstInvalidField || inputFecha;
+            } else {
+              clearFieldError(inputFecha);
+            }
+
+            if (!horaRaw) {
+              showFieldError(inputHora, "Indica la hora que prefieres.");
+              firstInvalidField = firstInvalidField || inputHora;
+            } else {
+              clearFieldError(inputHora);
+            }
+
+            if (firstInvalidField) {
+              firstInvalidField.focus();
+              return;
+            }
+
+            // Construir mensaje ordenado con encodeURIComponent() y abrir WhatsApp
+            const mensajeFinal = buildAppointmentMessage(
+              nombre,
+              apellidos,
+              celular,
+              correo,
+              formatFechaLegible(fechaRaw),
+              formatHoraLegible(horaRaw),
+              detalle
+            );
+            const whatsappUrl = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensajeFinal)}`;
+
+            if (fallbackLink) {
+              fallbackLink.href = whatsappUrl;
+            }
+            if (successBanner) {
+              successBanner.classList.remove("hidden");
+            }
+
+            window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
